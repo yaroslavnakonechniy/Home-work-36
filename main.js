@@ -1,107 +1,96 @@
-console.log('#19. TypeScript homework example file');
-/*
- * #1
- *
- * Задача: Розробити функцію `sumArray`, яка приймає масив чисел і повертає їх суму.
- *
- * Мета: Створення надійної функції, що здатна обробляти масиви чисел різної довжини, включаючи порожні масиви, і повертати точну суму їх елементів.
- *
- * Вимоги до реалізації:
- * 1 Функція повинна приймати один аргумент: `numbers` - масив чисел (`number[]`).
- * 2. Функція повинна повертати суму елементів масиву як число (`number`).
- * 3. Якщо масив порожній, функція повинна повертати `0`.
- * 4. Функція має використовувати метод `reduce` для обчислення суми елементів масиву.
- *
- */
-console.log('task=======#1========');
-function sumArray(array) {
-    if (array.length === 0) {
-        return 0;
-    }
-    return array.reduce((accum, counter) => {
-        return accum + counter;
-    }, 0);
-}
-// Вивід до консолі для демонстрації
-console.log(sumArray([1, 2, 3, 4])); // Повинно вивести 10
-console.log(sumArray([])); // Повинно вивести 0
-/*
- * #2
- *
- * Задача: Розробити функцію createUser, яка створює об'єкт користувача з заданими властивостями.
- *
- * Мета: Створити функцію, що дозволяє легко генерувати нові об'єкти користувачів з переданими атрибутами ім'я, вік та статус активності, використовуючи визначений тип User.
- *
- * Вимоги до реалізації:
- * 1. Функція повинна приймати три параметри: name (рядок), age (число) та isActive (булеве значення).
- * 2. Функція має повертати об'єкт, що відповідає типу User. Тип User має бути оголошений з використанням ключового слова `type` та включати властивості name, age, та isActive.
- * 3. Об'єкт, що повертається, має мати типи властивостей відповідно до оголошеного типу User: name як string, age як number, isActive як boolean.
- * 4. Визначення типу User має бути сумісним зі структурою об'єкта, який повертається функцією, включно з порядком та наявністю всіх властивостей.
- * 5. Функція має правильно обробляти випадок, коли isActive не передано, і за замовчуванням вважати цей параметр true.
- *
- */
-console.log('task=======#2========');
-function createUser(name, age, isActive = true) {
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+console.log('#20. TypeScript homework example file');
+function createPerson(name, age, isActive) {
     return {
         name,
         age,
         isActive
     };
 }
-const newUser = createUser('Анна', 25, true);
-const user1 = createUser('Анна', 25);
-console.log(newUser);
-console.log(user1);
+const newPerson = createPerson('Олександр', 31, false);
+console.log(newPerson);
+/*
+ * #1
+ *
+ * Задача: Розробити клас `Calculator` з методами `add` і `multiply`, які будуть логувати виклики цих методів за допомогою декоратора `LogMethodCalls`.
+ *
+ * Мета: Створити клас, що дозволяє виконувати базові арифметичні операції (додавання та множення) та логує деталі їх викликів для подальшого аналізу або дебагінгу.
+ *
+ * Вимоги до реалізації:
+ * 1. Клас `Calculator` має містити метод `add`, який приймає два числа як аргументи та повертає їх суму.
+ * 2. Клас `Calculator` має містити метод `multiply`, який приймає два числа як аргументи та повертає результат їх множення.
+ * 3. Обидва методи (`add` і `multiply`) мають бути оздоблені декоратором `LogMethodCalls`. Цей декоратор має логувати ім'я викликаного методу та передані йому аргументи.
+ * 4. Декоратор `LogMethodCalls` має бути реалізований так, щоб він міг бути застосований до будь-якого методу класу. При виклику методу, оздобленого цим декоратором, має виводитись лог у форматі: `Calling "<ім'я_методу>" with arguments: <аргументи_методу>`.
+ * 5. Всі виводи логів мають здійснюватись через `console.log`.
+ *
+ */
+function LogMethodCalls(target, propertyName, propertyDescriptor) {
+    // code here
+    const originalMethod = propertyDescriptor.value;
+    propertyDescriptor.value = function (...args) {
+        console.log(`Calling ${propertyName} with arguments: ${args}`);
+        const result = originalMethod.apply(this, args);
+        return result;
+    };
+    return propertyDescriptor;
+}
+class Calculator {
+    // code here
+    add(a, b) {
+        return a + b;
+    }
+    multiply(a, b) {
+        return a * b;
+    }
+}
+__decorate([
+    LogMethodCalls
+], Calculator.prototype, "add", null);
+__decorate([
+    LogMethodCalls
+], Calculator.prototype, "multiply", null);
+const calculator = new Calculator();
+// "Calling "add" with arguments: 2, 3"
+console.log(calculator.add(2, 3)); // 5
+// "Calling "multiply" with arguments: 3, 4"
+console.log(calculator.multiply(3, 4)); // 12
 /*
  * #3
  *
- * Задача: Розробити функцію getOrderStatus, яка приймає статус замовлення як параметр і повертає рядок з описом статусу.
+ * Задача: Реалізувати функціонал для створення профілю користувача в просторі імен UserProfile.
  *
- * Мета: Створення функції, здатної ідентифікувати статус замовлення і надавати користувачеві зрозуміле пояснення щодо поточного стану замовлення.
+ * Мета: Надати можливість створювати об'єкт профілю з унікальним ідентифікатором, ім'ям та електронною поштою.
  *
  * Вимоги до реалізації:
- * 1. У коді має бути присутній enum OrderStatus з необхідними статусами.
- * 2. enum OrderStatus повинен мати статуси: 'Pending', 'Shipped', 'Delivered', 'Cancelled'.
- * 3. Функція має використовувати enum OrderStatus для визначення можливих статусів замовлення.
- * 4. Функція має приймати один параметр типу OrderStatus і повертати рядок з описом статусу.
- * 5. Функція повинна правильно обробити кожен статус замовлення, повертаючи відповідне повідомлення:
- * -  'Pending' -> 'Замовлення очікує на обробку',
- * -  'Shipped' -> 'Замовлення було відправлено',
- * -  'Delivered' -> 'Замовлення доставлено',
- * -  'Cancelled' -> 'Замовлення скасовано'
- * -  прокинути помилку з текстом 'Невідомий статус замовлення' в будь-якому іншому випадку.
- * 6. Параметри функції та її тип повернення мають бути явно типізовані.
+ * 1. Створити namespace `UserProfile`, що слугуватиме контейнером для визначення інтерфейсу профілю та функцій.
+ * 2. Визначити всередині `UserProfile` інтерфейс `ProfileInterface`, який має містити властивості `id` (string), `name` (string)
+ *  та `email` (string).
+ * 3. Реалізувати функцію `createProfile` всередині `UserProfile`, яка приймає `name` та `email`, створює та повертає об'єкт `ProfileInterface`
+ * з унікальним `id`, вказаним ім'ям та електронною поштою.
+ * 4. Функція `generateId` має бути приватною всередині `UserProfile` і слугувати для генерації унікального ідентифікатора для кожного профілю.
  *
  */
-console.log('task=======#3========');
-var OrderStatus;
-(function (OrderStatus) {
-    OrderStatus[OrderStatus["Pending"] = 0] = "Pending";
-    OrderStatus[OrderStatus["Shipped"] = 1] = "Shipped";
-    OrderStatus[OrderStatus["Delivered"] = 2] = "Delivered";
-    OrderStatus[OrderStatus["Cancelled"] = 3] = "Cancelled";
-})(OrderStatus || (OrderStatus = {}));
-function getOrderStatus(dir) {
-    if (dir === OrderStatus.Pending) {
-        return 'Замовлення очікує на обробку';
+var UserProfile;
+(function (UserProfile) {
+    function generateId() {
+        return Math.floor(Math.random() * 10000);
     }
-    else if (dir === OrderStatus.Shipped) {
-        return 'Замовлення було відправлено';
+    function createProfile(name, email) {
+        return {
+            id: generateId(),
+            name,
+            email
+        };
     }
-    else if (dir === OrderStatus.Delivered) {
-        return 'Замовлення доставлено';
-    }
-    else if (dir === OrderStatus.Cancelled) {
-        return 'Замовлення скасовано';
-    }
-    else {
-        throw new Error('Невідомий статус замовлення');
-    }
-}
-// Приклад виклику функції
-console.log(getOrderStatus(OrderStatus.Pending));
-console.log(getOrderStatus(OrderStatus.Shipped));
-console.log(getOrderStatus(OrderStatus.Delivered));
-console.log(getOrderStatus(OrderStatus.Cancelled));
-export { sumArray, createUser, OrderStatus, getOrderStatus };
+    UserProfile.createProfile = createProfile;
+    ;
+})(UserProfile || (UserProfile = {}));
+const profile = UserProfile.createProfile('John Doe', 'john@example.com');
+console.log(profile); // { "id": "e6uvai5egqd", "name": "John Doe", "email": "john@example.com" }
+export { createPerson };
 //# sourceMappingURL=main.js.map

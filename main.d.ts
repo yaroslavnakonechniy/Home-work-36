@@ -1,16 +1,8 @@
-declare function sumArray(array: number[]): number;
-type User = {
+interface PersonInterface {
     name: string;
     age: number;
     isActive: boolean;
-};
-declare function createUser(name: string, age: number, isActive?: boolean): User;
-declare enum OrderStatus {
-    Pending = 0,
-    Shipped = 1,
-    Delivered = 2,
-    Cancelled = 3
 }
-declare function getOrderStatus(dir: OrderStatus): string;
-export { sumArray, createUser, OrderStatus, getOrderStatus };
+declare function createPerson(name: string, age: number, isActive: boolean): PersonInterface;
+export { createPerson };
 //# sourceMappingURL=main.d.ts.map
